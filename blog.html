@@ -1,0 +1,1027 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blog WiseGrow | Consejos y Tendencias en Desarrollo de Software</title>
+    <meta name="description" content="Descubre los últimos consejos, tendencias y mejores prácticas en desarrollo de software, tecnología y transformación digital en el blog de WiseGrow.">
+    <meta name="keywords" content="blog tecnología, desarrollo software, consejos programación, tendencias tech, mejores prácticas, desarrollo web, aplicaciones móviles">
+    <meta name="author" content="WiseGrow Consulting">
+    <meta name="robots" content="index, follow">
+    <meta name="language" content="Spanish">
+    
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://wisegrow.cl/blog.html">
+    <meta property="og:title" content="Blog WiseGrow - Consejos y Tendencias en Desarrollo">
+    <meta property="og:description" content="Artículos especializados sobre desarrollo de software, tecnología y transformación digital.">
+    <meta property="og:image" content="https://wisegrow.cl/hero-bg.webp">
+    <meta property="og:site_name" content="WiseGrow Blog">
+    
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="https://wisegrow.cl/blog.html">
+    <meta property="twitter:title" content="Blog WiseGrow - Consejos y Tendencias en Desarrollo">
+    <meta property="twitter:description" content="Artículos especializados sobre desarrollo de software, tecnología y transformación digital.">
+    <meta property="twitter:image" content="https://wisegrow.cl/hero-bg.webp">
+    
+    <!-- Canonical URL -->
+    <link rel="canonical" href="https://wisegrow.cl/blog.html">
+    
+    <!-- Structured Data for Blog -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Blog",
+      "name": "Blog WiseGrow",
+      "description": "Blog especializado en desarrollo de software y tecnología",
+      "url": "https://wisegrow.cl/blog.html",
+      "publisher": {
+        "@type": "Organization",
+        "name": "WiseGrow",
+        "url": "https://wisegrow.cl"
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://wisegrow.cl/blog.html"
+      }
+    }
+    </script>
+    
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&family=Raleway:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Reset y configuración base */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-blue: #1e3a8a;
+            --secondary-blue: #3b82f6;
+            --light-blue: #60a5fa;
+            --dark-gray: #1f2937;
+            --medium-gray: #4b5563;
+            --light-gray: #9ca3af;
+            --black: #000000;
+            --white: #ffffff;
+            --transition: all 0.3s ease;
+        }
+
+        body {
+            font-family: 'Open Sans', sans-serif;
+            line-height: 1.6;
+            color: var(--dark-gray);
+            overflow-x: hidden;
+        }
+
+        .blog-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Animaciones fade-in */
+        .blog-fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            animation: blogFadeInUp 1s ease forwards;
+        }
+
+        .blog-fade-scroll {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: var(--transition);
+        }
+
+        .blog-fade-scroll.blog-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        @keyframes blogFadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Navegación del blog */
+        .blog-navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            transition: var(--transition);
+        }
+
+        .blog-navbar.blog-scrolled {
+            background: rgba(0, 0, 0, 0.95);
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .blog-nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .blog-nav-logo h3 {
+            color: var(--light-blue);
+            font-family: 'Raleway', sans-serif;
+            font-weight: 700;
+            font-size: 1.5rem;
+        }
+
+        .blog-nav-menu {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .blog-nav-link {
+            color: var(--white);
+            text-decoration: none;
+            font-weight: 500;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .blog-nav-link:hover {
+            color: var(--light-blue);
+        }
+
+        .blog-nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--light-blue);
+            transition: var(--transition);
+        }
+
+        .blog-nav-link:hover::after {
+            width: 100%;
+        }
+
+        .blog-nav-toggle {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+        }
+
+        .blog-bar {
+            width: 25px;
+            height: 3px;
+            background: var(--white);
+            margin: 3px 0;
+            transition: var(--transition);
+        }
+
+        /* Hero del blog */
+        .blog-hero {
+            height: 60vh;
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.8)), url('hero-bg.webp');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .blog-hero-content {
+            text-align: center;
+            color: var(--white);
+            max-width: 800px;
+            padding: 2rem;
+        }
+
+        .blog-hero-title {
+            font-family: 'Raleway', sans-serif;
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            line-height: 1.1;
+        }
+
+        .blog-hero-description {
+            font-size: 1.3rem;
+            opacity: 0.9;
+            line-height: 1.6;
+        }
+
+        /* Secciones del blog */
+        .blog-section {
+            padding: 80px 0;
+        }
+
+        .blog-section-dark {
+            background: var(--dark-gray);
+            color: var(--white);
+        }
+
+        .blog-section-title {
+            font-family: 'Raleway', sans-serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 1rem;
+            color: var(--primary-blue);
+        }
+
+        .blog-section-dark .blog-section-title {
+            color: var(--light-blue);
+        }
+
+        .blog-section-description {
+            font-size: 1.1rem;
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto 3rem;
+            opacity: 0.8;
+        }
+
+        /* Cards horizontales del blog */
+        .blog-articles-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .blog-article-card {
+            background: var(--white);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+            transition: var(--transition);
+            display: flex;
+            min-height: 200px;
+            border: 1px solid rgba(59, 130, 246, 0.1);
+        }
+
+        .blog-article-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(59, 130, 246, 0.2);
+        }
+
+        .blog-article-image {
+            flex: 0 0 300px;
+            background: linear-gradient(135deg, var(--secondary-blue), var(--light-blue));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .blog-article-icon {
+            width: 80px;
+            height: 80px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .blog-article-icon i {
+            font-size: 2rem;
+            color: var(--white);
+        }
+
+        .blog-article-content {
+            flex: 1;
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .blog-article-meta {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+            color: var(--medium-gray);
+        }
+
+        .blog-article-category {
+            background: var(--light-blue);
+            color: var(--white);
+            padding: 0.3rem 0.8rem;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .blog-article-title {
+            font-family: 'Raleway', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: var(--primary-blue);
+            line-height: 1.3;
+        }
+
+        .blog-article-excerpt {
+            color: var(--medium-gray);
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
+            flex-grow: 1;
+        }
+
+        .blog-article-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .blog-read-more {
+            background: var(--secondary-blue);
+            color: var(--white);
+            padding: 10px 20px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+
+        .blog-read-more:hover {
+            background: var(--primary-blue);
+            transform: translateY(-2px);
+        }
+
+        .blog-read-time {
+            color: var(--light-gray);
+            font-size: 0.9rem;
+        }
+
+        /* Cards de categorías */
+        .blog-categories-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .blog-category-card {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+            transition: var(--transition);
+            border: 1px solid rgba(96, 165, 250, 0.2);
+            cursor: pointer;
+        }
+
+        .blog-category-card:hover {
+            background: rgba(255, 255, 255, 0.1);
+            transform: translateY(-5px);
+        }
+
+        .blog-category-icon {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, var(--light-blue), var(--secondary-blue));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+        }
+
+        .blog-category-icon i {
+            font-size: 1.8rem;
+            color: var(--white);
+        }
+
+        .blog-category-title {
+            font-family: 'Raleway', sans-serif;
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: var(--light-blue);
+        }
+
+        .blog-category-count {
+            color: var(--light-gray);
+            font-size: 0.9rem;
+        }
+
+        /* Newsletter */
+        .blog-newsletter {
+            background: linear-gradient(135deg, var(--primary-blue), var(--secondary-blue));
+            padding: 3rem 2rem;
+            border-radius: 15px;
+            text-align: center;
+            margin: 3rem 0;
+        }
+
+        .blog-newsletter h3 {
+            font-family: 'Raleway', sans-serif;
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--white);
+            margin-bottom: 1rem;
+        }
+
+        .blog-newsletter p {
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 2rem;
+            font-size: 1.1rem;
+        }
+
+        .blog-newsletter-form {
+            display: flex;
+            gap: 1rem;
+            max-width: 400px;
+            margin: 0 auto;
+        }
+
+        .blog-newsletter-input {
+            flex: 1;
+            padding: 12px;
+            border: none;
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+
+        .blog-newsletter-btn {
+            background: var(--white);
+            color: var(--primary-blue);
+            padding: 12px 24px;
+            border: none;
+            border-radius: 5px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .blog-newsletter-btn:hover {
+            background: var(--light-gray);
+        }
+
+        /* Footer del blog */
+        .blog-footer {
+            background: var(--black);
+            color: var(--white);
+            padding: 3rem 0 1rem;
+        }
+
+        .blog-footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .blog-footer-section h4 {
+            font-family: 'Raleway', sans-serif;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: var(--light-blue);
+        }
+
+        .blog-footer-section ul {
+            list-style: none;
+        }
+
+        .blog-footer-section ul li {
+            margin-bottom: 0.5rem;
+        }
+
+        .blog-footer-section ul li a {
+            color: var(--light-gray);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .blog-footer-section ul li a:hover {
+            color: var(--light-blue);
+        }
+
+        .blog-social-links {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .blog-social-links a {
+            width: 40px;
+            height: 40px;
+            background: var(--secondary-blue);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .blog-social-links a:hover {
+            background: var(--light-blue);
+            transform: translateY(-2px);
+        }
+
+        .blog-footer-bottom {
+            border-top: 1px solid var(--medium-gray);
+            padding-top: 1rem;
+            text-align: center;
+            color: var(--light-gray);
+        }
+
+        .blog-footer-bottom a {
+            color: var(--light-blue);
+            text-decoration: none;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .blog-nav-menu {
+                position: fixed;
+                left: -100%;
+                top: 70px;
+                flex-direction: column;
+                background: rgba(0, 0, 0, 0.95);
+                width: 100%;
+                text-align: center;
+                transition: var(--transition);
+                padding: 2rem 0;
+            }
+
+            .blog-nav-menu.blog-active {
+                left: 0;
+            }
+
+            .blog-nav-toggle {
+                display: flex;
+            }
+
+            .blog-hero-title {
+                font-size: 2.5rem;
+            }
+
+            .blog-section-title {
+                font-size: 2rem;
+            }
+
+            .blog-article-card {
+                flex-direction: column;
+                min-height: auto;
+            }
+
+            .blog-article-image {
+                flex: 0 0 200px;
+            }
+
+            .blog-newsletter-form {
+                flex-direction: column;
+            }
+
+            .blog-categories-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Animaciones de delay */
+        [data-blog-delay="0"] { transition-delay: 0ms; }
+        [data-blog-delay="100"] { transition-delay: 100ms; }
+        [data-blog-delay="200"] { transition-delay: 200ms; }
+        [data-blog-delay="300"] { transition-delay: 300ms; }
+        [data-blog-delay="400"] { transition-delay: 400ms; }
+        [data-blog-delay="500"] { transition-delay: 500ms; }
+    </style>
+</head>
+<body>
+    <!-- Navegación -->
+    <nav class="blog-navbar" id="blog-navbar">
+        <div class="blog-nav-container">
+            <div class="blog-nav-logo">
+                <h3>WiseGrow Blog</h3>
+            </div>
+            <div class="blog-nav-menu" id="blog-nav-menu">
+                <a href="index.html" class="blog-nav-link">Inicio</a>
+                <a href="#blog-articulos" class="blog-nav-link">Artículos</a>
+                <a href="#blog-categorias" class="blog-nav-link">Categorías</a>
+                <a href="#blog-newsletter" class="blog-nav-link">Newsletter</a>
+                <a href="index.html#contacto" class="blog-nav-link">Contacto</a>
+            </div>
+            <div class="blog-nav-toggle" id="blog-nav-toggle">
+                <span class="blog-bar"></span>
+                <span class="blog-bar"></span>
+                <span class="blog-bar"></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero del Blog -->
+    <section class="blog-hero">
+        <div class="blog-hero-content blog-fade-in">
+            <h1 class="blog-hero-title">Blog de Tecnología</h1>
+            <p class="blog-hero-description">
+                Descubre consejos prácticos, tendencias emergentes y mejores prácticas en desarrollo de software, 
+                tecnología y transformación digital de la mano de nuestros expertos.
+            </p>
+        </div>
+    </section>
+
+    <!-- Artículos Destacados -->
+    <section id="blog-articulos" class="blog-section">
+        <div class="blog-container">
+            <h2 class="blog-section-title blog-fade-scroll">Artículos Destacados</h2>
+            <p class="blog-section-description blog-fade-scroll">
+                Los mejores consejos y estrategias para impulsar tu carrera y proyectos tecnológicos
+            </p>
+            
+            <div class="blog-articles-grid">
+                <article class="blog-article-card blog-fade-scroll" data-blog-delay="0">
+                    <div class="blog-article-image">
+                        <div class="blog-article-icon">
+                            <i class="fab fa-react"></i>
+                        </div>
+                    </div>
+                    <div class="blog-article-content">
+                        <div class="blog-article-meta">
+                            <span class="blog-article-category">Frontend</span>
+                            <span>15 Enero 2024</span>
+                        </div>
+                        <h3 class="blog-article-title">10 Mejores Prácticas para Optimizar Aplicaciones React</h3>
+                        <p class="blog-article-excerpt">
+                            Descubre técnicas avanzadas para mejorar el rendimiento de tus aplicaciones React. Desde lazy loading hasta memoización, 
+                            aprende cómo crear interfaces más rápidas y eficientes que mejoren la experiencia del usuario.
+                        </p>
+                        <div class="blog-article-footer">
+                            <a href="#" class="blog-read-more">Leer más</a>
+                            <span class="blog-read-time">8 min lectura</span>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="blog-article-card blog-fade-scroll" data-blog-delay="100">
+                    <div class="blog-article-image">
+                        <div class="blog-article-icon">
+                            <i class="fas fa-database"></i>
+                        </div>
+                    </div>
+                    <div class="blog-article-content">
+                        <div class="blog-article-meta">
+                            <span class="blog-article-category">Backend</span>
+                            <span>12 Enero 2024</span>
+                        </div>
+                        <h3 class="blog-article-title">Guía Completa de Optimización de Bases de Datos</h3>
+                        <p class="blog-article-excerpt">
+                            Aprende a optimizar consultas SQL, implementar índices eficientes y diseñar esquemas escalables. 
+                            Técnicas probadas para mejorar el rendimiento de PostgreSQL, MySQL y MongoDB en aplicaciones de alto tráfico.
+                        </p>
+                        <div class="blog-article-footer">
+                            <a href="#" class="blog-read-more">Leer más</a>
+                            <span class="blog-read-time">12 min lectura</span>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="blog-article-card blog-fade-scroll" data-blog-delay="200">
+                    <div class="blog-article-image">
+                        <div class="blog-article-icon">
+                            <i class="fas fa-shield-alt"></i>
+                        </div>
+                    </div>
+                    <div class="blog-article-content">
+                        <div class="blog-article-meta">
+                            <span class="blog-article-category">Seguridad</span>
+                            <span>10 Enero 2024</span>
+                        </div>
+                        <h3 class="blog-article-title">Ciberseguridad en Aplicaciones Web: Checklist Esencial</h3>
+                        <p class="blog-article-excerpt">
+                            Una guía práctica para proteger tus aplicaciones web contra las amenazas más comunes. 
+                            Implementa autenticación segura, prevención de ataques XSS, CSRF y mejores prácticas de encriptación.
+                        </p>
+                        <div class="blog-article-footer">
+                            <a href="#" class="blog-read-more">Leer más</a>
+                            <span class="blog-read-time">10 min lectura</span>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="blog-article-card blog-fade-scroll" data-blog-delay="300">
+                    <div class="blog-article-image">
+                        <div class="blog-article-icon">
+                            <i class="fab fa-aws"></i>
+                        </div>
+                    </div>
+                    <div class="blog-article-content">
+                        <div class="blog-article-meta">
+                            <span class="blog-article-category">DevOps</span>
+                            <span>8 Enero 2024</span>
+                        </div>
+                        <h3 class="blog-article-title">Migración a la Nube: Estrategias y Mejores Prácticas</h3>
+                        <p class="blog-article-excerpt">
+                            Planifica y ejecuta una migración exitosa a AWS, Azure o Google Cloud. 
+                            Desde la evaluación inicial hasta la optimización de costos, aprende a aprovechar al máximo la infraestructura en la nube.
+                        </p>
+                        <div class="blog-article-footer">
+                            <a href="#" class="blog-read-more">Leer más</a>
+                            <span class="blog-read-time">15 min lectura</span>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="blog-article-card blog-fade-scroll" data-blog-delay="400">
+                    <div class="blog-article-image">
+                        <div class="blog-article-icon">
+                            <i class="fas fa-mobile-alt"></i>
+                        </div>
+                    </div>
+                    <div class="blog-article-content">
+                        <div class="blog-article-meta">
+                            <span class="blog-article-category">Mobile</span>
+                            <span>5 Enero 2024</span>
+                        </div>
+                        <h3 class="blog-article-title">React Native vs Flutter: ¿Cuál Elegir en 2024?</h3>
+                        <p class="blog-article-excerpt">
+                            Comparación detallada entre las dos principales tecnologías de desarrollo móvil multiplataforma. 
+                            Analiza rendimiento, ecosistema, curva de aprendizaje y casos de uso para tomar la mejor decisión.
+                        </p>
+                        <div class="blog-article-footer">
+                            <a href="#" class="blog-read-more">Leer más</a>
+                            <span class="blog-read-time">11 min lectura</span>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="blog-article-card blog-fade-scroll" data-blog-delay="500">
+                    <div class="blog-article-image">
+                        <div class="blog-article-icon">
+                            <i class="fas fa-robot"></i>
+                        </div>
+                    </div>
+                    <div class="blog-article-content">
+                        <div class="blog-article-meta">
+                            <span class="blog-article-category">IA</span>
+                            <span>3 Enero 2024</span>
+                        </div>
+                        <h3 class="blog-article-title">Integrando IA en Aplicaciones Web: Guía Práctica</h3>
+                        <p class="blog-article-excerpt">
+                            Aprende a incorporar inteligencia artificial en tus proyectos web. 
+                            Desde APIs de machine learning hasta chatbots inteligentes, descubre cómo la IA puede transformar tu aplicación.
+                        </p>
+                        <div class="blog-article-footer">
+                            <a href="#" class="blog-read-more">Leer más</a>
+                            <span class="blog-read-time">13 min lectura</span>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- Categorías -->
+    <section id="blog-categorias" class="blog-section blog-section-dark">
+        <div class="blog-container">
+            <h2 class="blog-section-title blog-fade-scroll">Explora por Categorías</h2>
+            <p class="blog-section-description blog-fade-scroll">
+                Encuentra contenido especializado según tus intereses y necesidades
+            </p>
+            
+            <div class="blog-categories-grid">
+                <div class="blog-category-card blog-fade-scroll" data-blog-delay="0">
+                    <div class="blog-category-icon">
+                        <i class="fas fa-code"></i>
+                    </div>
+                    <h3 class="blog-category-title">Desarrollo Web</h3>
+                    <p class="blog-category-count">24 artículos</p>
+                </div>
+
+                <div class="blog-category-card blog-fade-scroll" data-blog-delay="100">
+                    <div class="blog-category-icon">
+                        <i class="fas fa-mobile-alt"></i>
+                    </div>
+                    <h3 class="blog-category-title">Apps Móviles</h3>
+                    <p class="blog-category-count">18 artículos</p>
+                </div>
+
+                <div class="blog-category-card blog-fade-scroll" data-blog-delay="200">
+                    <div class="blog-category-icon">
+                        <i class="fas fa-cloud"></i>
+                    </div>
+                    <h3 class="blog-category-title">Cloud & DevOps</h3>
+                    <p class="blog-category-count">15 artículos</p>
+                </div>
+
+                <div class="blog-category-card blog-fade-scroll" data-blog-delay="300">
+                    <div class="blog-category-icon">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <h3 class="blog-category-title">Inteligencia Artificial</h3>
+                    <p class="blog-category-count">12 artículos</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter -->
+    <section id="blog-newsletter" class="blog-section">
+        <div class="blog-container">
+            <div class="blog-newsletter blog-fade-scroll">
+                <h3>Mantente Actualizado</h3>
+                <p>Recibe los últimos artículos y consejos tecnológicos directamente en tu email</p>
+                <form class="blog-newsletter-form">
+                    <input type="email" class="blog-newsletter-input" placeholder="Tu email" required>
+                    <button type="submit" class="blog-newsletter-btn">Suscribirse</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="blog-footer">
+        <div class="blog-container">
+            <div class="blog-footer-content">
+                <div class="blog-footer-section">
+                    <h4>WiseGrow</h4>
+                    <p>Transformando el futuro digital de las empresas</p>
+                    <div class="blog-social-links">
+                        <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+                        <a href="#" aria-label="GitHub"><i class="fab fa-github"></i></a>
+                        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+                
+                <div class="blog-footer-section">
+                    <h4>Categorías</h4>
+                    <ul>
+                        <li><a href="#blog-categorias">Desarrollo Web</a></li>
+                        <li><a href="#blog-categorias">Apps Móviles</a></li>
+                        <li><a href="#blog-categorias">Cloud & DevOps</a></li>
+                        <li><a href="#blog-categorias">Inteligencia Artificial</a></li>
+                    </ul>
+                </div>
+                
+                <div class="blog-footer-section">
+                    <h4>Empresa</h4>
+                    <ul>
+                        <li><a href="index.html">Inicio</a></li>
+                        <li><a href="index.html#acerca">Nosotros</a></li>
+                        <li><a href="index.html#servicios">Servicios</a></li>
+                        <li><a href="index.html#contacto">Contacto</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="blog-footer-bottom">
+                <p>&copy; 2024 WiseGrow. Todos los derechos reservados. | <a href="#">Política de Privacidad</a> | <a href="#">Términos de Servicio</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Navegación móvil del blog
+        const blogNavToggle = document.getElementById('blog-nav-toggle');
+        const blogNavMenu = document.getElementById('blog-nav-menu');
+
+        blogNavToggle.addEventListener('click', () => {
+            blogNavMenu.classList.toggle('blog-active');
+        });
+
+        // Cerrar menú al hacer click en un enlace
+        document.querySelectorAll('.blog-nav-link').forEach(link => {
+            link.addEventListener('click', () => {
+                blogNavMenu.classList.remove('blog-active');
+            });
+        });
+
+        // Navbar scroll effect del blog
+        const blogNavbar = document.getElementById('blog-navbar');
+
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 100) {
+                blogNavbar.classList.add('blog-scrolled');
+            } else {
+                blogNavbar.classList.remove('blog-scrolled');
+            }
+        });
+
+        // Smooth scrolling para enlaces internos del blog
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    const offsetTop = target.offsetTop - 80;
+                    window.scrollTo({
+                        top: offsetTop,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Intersection Observer para animaciones de scroll del blog
+        const blogObserverOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const blogObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('blog-visible');
+                }
+            });
+        }, blogObserverOptions);
+
+        // Observar todos los elementos con clase blog-fade-scroll
+        document.querySelectorAll('.blog-fade-scroll').forEach(el => {
+            blogObserver.observe(el);
+        });
+
+        // Newsletter form del blog
+        const blogNewsletterForm = document.querySelector('.blog-newsletter-form');
+        if (blogNewsletterForm) {
+            blogNewsletterForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                const email = this.querySelector('.blog-newsletter-input').value;
+                
+                // Simular suscripción
+                alert('¡Gracias por suscribirte! Recibirás nuestros últimos artículos en ' + email);
+                this.reset();
+            });
+        }
+
+        // Efecto hover para las cards del blog
+        document.querySelectorAll('.blog-article-card, .blog-category-card').forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-8px) scale(1.02)';
+            });
+            
+            card.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateY(0) scale(1)';
+            });
+        });
+
+        // Scroll to top button del blog
+        const blogScrollTopBtn = document.createElement('button');
+        blogScrollTopBtn.innerHTML = '<i class="fas fa-arrow-up"></i>';
+        blogScrollTopBtn.style.cssText = `
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            border: none;
+            border-radius: 50%;
+            background: var(--secondary-blue);
+            color: white;
+            font-size: 1.2rem;
+            cursor: pointer;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            z-index: 1000;
+        `;
+
+        document.body.appendChild(blogScrollTopBtn);
+
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 500) {
+                blogScrollTopBtn.style.opacity = '1';
+                blogScrollTopBtn.style.visibility = 'visible';
+            } else {
+                blogScrollTopBtn.style.opacity = '0';
+                blogScrollTopBtn.style.visibility = 'hidden';
+            }
+        });
+
+        blogScrollTopBtn.addEventListener('click', () => {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+
+        // Inicializar elementos visibles del blog
+        document.addEventListener('DOMContentLoaded', () => {
+            const elementsInView = document.querySelectorAll('.blog-fade-scroll');
+            elementsInView.forEach(el => {
+                const rect = el.getBoundingClientRect();
+                if (rect.top < window.innerHeight && rect.bottom > 0) {
+                    el.classList.add('blog-visible');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
+
